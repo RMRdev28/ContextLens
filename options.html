@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0f0f17;
+      color: #e2e8f0;
+      padding: 24px;
+      min-width: 400px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c084fc 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .help {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    .help strong {
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 600;
+    }
+
+    .help a {
+      color: rgba(129, 140, 248, 0.8);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .help a:hover {
+      text-decoration: underline;
+      color: #818cf8;
+    }
+
+    .steps {
+      margin-top: 8px;
+      padding-left: 20px;
+    }
+
+    .steps li {
+      margin-bottom: 4px;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 10px 24px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.8) 0%, rgba(109, 40, 217, 0.8) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.9) 0%, rgba(124, 58, 237, 0.9) 100%);
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Claude Context Summary</h2>
+
+  <label for="apiKey">Groq API Key</label>
+  <input type="text" id="apiKey" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+  <div class="help">
+    <strong>100% free, no credit card needed.</strong>
+    <ol class="steps">
+      <li>Go to <a href="https://console.groq.com" target="_blank">console.groq.com</a></li>
+      <li>Sign in with Google</li>
+      <li><strong>API Keys</strong> &rarr; <strong>Create API Key</strong></li>
+      <li>Paste it above &amp; save</li>
+    </ol>
+  </div>
+
+  <button id="save">Save Key</button>
+  <p class="status" id="status"></p>
+
+  <script src="options.js"></script>
+</body>
+</html>
